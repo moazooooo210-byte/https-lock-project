@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الثقة بعلامة القفل وأمان HTTPS</title>
+<meta name="description" content="مشروع مدرسي عن قفل المتصفح وHTTPS وبروتوكول TLS، مع مقارنة التشفير ونتائج استبيان ونصائح للحماية.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--teal:#0f766e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1120;--card:#141d31;--ink:#f1f5f9;--mute:#a8b4c6;--line:#27344d;--teal:#2dd4bf;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1120;--card:#141d31;--ink:#f1f5f9;--mute:#a8b4c6;--line:#27344d;--teal:#2dd4bf;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.8 Cairo,Tahoma,sans-serif;transition:background .25s,color .25s}
+nav{position:sticky;top:0;z-index:11;background:#0f172a;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;padding:10px 16px}
+nav a{color:#2dd4bf;text-decoration:none;font-weight:700;font-size:.95rem}
+nav a:hover{text-decoration:underline}
+.theme-btn{margin:0;padding:4px 12px;font-size:.85rem;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:20px;cursor:pointer;font-family:inherit}
+section,header{scroll-margin-top:80px}
+header{background:#0f172a;color:#f8fafc;padding:56px 20px}
+.w{max-width:760px;margin:auto}
+h1{font-size:clamp(2rem,8vw,3.4rem);font-weight:900;line-height:1.35}
+header p{color:#cbd5e1}
+.url{direction:ltr;display:flex;gap:10px;align-items:center;background:#1e293b;border-radius:40px;padding:12px 18px;margin-top:24px;overflow-wrap:anywhere;border:1px solid #334155}
+section{padding:40px 20px 0}
+h2{font-size:1.6rem;line-height:1.5;margin-bottom:16px}
+dl div{border-top:1px solid var(--line);padding:12px 0}
+dt{font-weight:700;color:var(--teal)}
+.t{overflow-x:auto;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:430px}
+th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--teal)}
+.bar{height:14px;background:var(--line);border-radius:9px;margin:4px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;width:var(--v);background:var(--c)}
+.big{font-size:4.5rem;font-weight:900;color:var(--teal);line-height:1.2}
+small{color:var(--mute)}
+.alert{margin-top:14px;padding:12px 16px;border-radius:12px;background:#fee2e2;border:1px solid #e11d48;color:#7f1d1d}
+:root[data-theme=dark] .alert{background:#7f1d1d33;color:#fecdd3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .alert{background:#7f1d1d33;color:#fecdd3}}
+footer{margin-top:48px;background:#0f172a;color:#f8fafc;padding:32px 20px;text-align:center}
+button.cta{font:700 1rem Cairo,sans-serif;margin-top:14px;padding:9px 20px;border-radius:30px;border:0;background:#2dd4bf;color:#0f172a;cursor:pointer}
+button.cta:hover{opacity:.9}
+</style>
+</head>
+<body>
+<nav aria-label="التنقل الرئيسي">
+  <a href="#home">الرئيسية</a><a href="#tls">الأهداف</a><a href="#crypto">التشفير</a><a href="#survey">الاستبيان</a><a href="#tips">الحماية</a>
+  <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">🌓 الوضع</button>
+</nav>
+<header id="home"><div class="w">
+<p>المشروع السادس، البرمجة والذكاء الاصطناعي، الصف الثاني الثانوي</p>
+<h1>الثقة بعلامة القفل وأمان HTTPS</h1>
+<p>دراسة في آليات التشفير والمصادقة وتأمين الاتصال عبر بروتوكول TLS</p>
+<div class="url">🔒 <span>https://paypa1-login.example</span></div>
+<button class="cta" id="b" type="button" aria-expanded="false" aria-controls="a">هل الرابط ده آمن؟</button>
+<p id="a" class="alert" aria-live="polite" hidden>لأ. فيه قفل، لكن مكتوب رقم 1 مكان حرف l. القفل لا يثبت أن صاحب الموقع صادق.</p>
+</div></header>
+<main class="w">
+<section id="tls"><h2>الأهداف الثلاثة لبروتوكول TLS</h2><dl>
+<div><dt>السرية</dt><dd>تشفير البيانات لمنع التنصت.</dd></div>
+<div><dt>سلامة البيانات</dt><dd>كشف أي تعديل للرسائل.</dd></div>
+<div><dt>المصادقة</dt><dd>التحقق من هوية الخادم المرتبطة باسم النطاق، وليس من أمانة الموقع أو موثوقيته.</dd></div></dl></section>
+<section id="crypto"><h2>التشفير المتماثل وغير المتماثل</h2><div class="t"><table>
+<tr><th>وجه المقارنة</th><th>المتماثل</th><th>غير المتماثل</th></tr>
+<tr><th>المفاتيح</th><td>مفتاح سري واحد مشترك</td><td>زوج مفتاح عام وخاص</td></tr>
+<tr><th>السرعة</th><td>عالية جداً</td><td>أبطأ بكثير</td></tr>
+<tr><th>أمثلة</th><td>AES, ChaCha20</td><td>RSA, ECDSA, ECDH</td></tr>
+<tr><th>الدور في HTTPS</th><td>تشفير بيانات الجلسة</td><td>المصادقة والمساعدة في تأسيس مفاتيح الجلسة</td></tr></table></div></section>
+<section id="survey"><h2>نتائج الاستبيان وفجوة الوعي</h2><p><small>عينة من 40 طالباً</small></p>
+<p>75% ثقة عالية بالمواقع المقفلة (30 طالباً)</p><div class="bar" role="img" aria-label="75 بالمئة"><i style="--v:75%;--c:#0f9f8f"></i></div>
+<p>60% يعتقدون أن القفل يثبت صدق الموقع 100% (24 طالباً)</p><div class="bar" role="img" aria-label="60 بالمئة"><i style="--v:60%;--c:#f59e0b"></i></div>
+<p>25% يعرفون المعنى التقني الصحيح للقفل (10 طلاب)</p><div class="bar" role="img" aria-label="25 بالمئة"><i style="--v:25%;--c:#e11d48"></i></div></section>
+<section><h2>القفل يحمي الطريق لا الوجهة</h2><p class="big">58%</p><p>نسبة مواقع التصيد التي تستخدم HTTPS<br><small>بيانات مجموعة APWG</small></p></section>
+<section id="tips"><h2>كيف تحمي بياناتك؟</h2><dl>
+<div><dt>فحص الرابط</dt><dd>تأكد من اسم النطاق قبل الدخول.</dd></div>
+<div><dt>كلمات المرور</dt><dd>استخدم كلمات قوية ومختلفة.</dd></div>
+<div><dt>المصادقة الثنائية</dt><dd>فعّل 2FA لحماية حساباتك.</dd></div>
+<div><dt>الوعي الرقمي</dt><dd>لا تعتمد على القفل وحده.</dd></div></dl></section>
+</main>
+<footer><h2>شكراً لحسن استماعكم</h2><p>إشراف: ميس نعمة</p></footer>
+<script>
+document.getElementById('b').addEventListener('click', () => {
+  const alert = document.getElementById('a');
+  alert.hidden = !alert.hidden;
+  document.getElementById('b').setAttribute('aria-expanded', String(!alert.hidden));
+});
+document.getElementById('themeToggle').addEventListener('click', (event) => {
+  const root = document.documentElement;
+  const dark = root.getAttribute('data-theme') !== 'dark';
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  event.currentTarget.setAttribute('aria-pressed', String(dark));
+});
+</script>
+</body>
+</html>
